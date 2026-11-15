@@ -29,15 +29,15 @@ class Assignment
         this.class =            cells[4].firstChild.firstChild.innerText;
         this.week =             cells[5].firstChild.innerText;
         this.detailsButton =    cells[cells.length - 1].firstChild.firstChild;
-        
-        
+
+
         let deliveryDateText = cells[6].firstChild.innerText;
 
         let deliveryDateArr = deliveryDateText.split(" ")[0].split(".");
         deliveryDateArr.push(deliveryDateText.split(" ")[1]);
 
-        this.deliveryDate = new Date(parseInt(deliveryDateArr[2]), parseInt(deliveryDateArr[1]), parseInt(deliveryDateArr[0]));
-        
+        this.deliveryDate = new Date(parseInt(deliveryDateArr[2]), parseInt(deliveryDateArr[1]) - 1, parseInt(deliveryDateArr[0]));
+
         //console.log(this.deliveryDate);
     }
 
@@ -85,7 +85,7 @@ function RenderCanvas(values)
     ctx.canvas.height = (rect.height-1)*2;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
+
     ctx.strokeStyle = "rgb(188, 212, 229)";
     ctx.lineWidth = 5
     ctx.beginPath();
@@ -112,7 +112,7 @@ function RenderCanvas(values)
         //console.log(rect.w); // 244 -> 8 chars
 
         // 244/30.5 = 8
-        textArr = []
+        let textArr = []
         for (let i = 0; i < assignment.title.length; i++)
         {
             if((i+1) % Math.round(rect.w/20) == 1)
