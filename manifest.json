@@ -3,18 +3,36 @@
   "description": "AHHHHHHHHH",
   "version": "1.0",
   "manifest_version": 3,
+  "icons": {
+    "512": "icon.png"
+  },
   "action": {
     "default_popup": "main.html",
     "default_icon": "icon.png"
   },
-
+  "host_permissions": [
+    "https://all.uddataplus.dk/opgave/*",
+    "https://all.studieplus.dk/opgave/*"
+  ],
   "content_scripts": [
     {
-      "js": ["assignments.js"],
+      "js": [
+        "assignments.js"
+      ],
       "matches": [
-        "https://all.uddataplus.dk/opgave/*"
+        "https://all.uddataplus.dk/opgave/*",
+        "https://all.studieplus.dk/opgave/*"
       ]
     }
-  ]
-  
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "studie-plus-plus@example.com",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
 }
