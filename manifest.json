@@ -1,7 +1,7 @@
 {
   "name": "Studie++",
   "description": "Studie++ is an addon that adds to the experience of studie+. It injects javascript scripts that modify the site.",
-  "version": "s++1.0",
+  "version": "1.0",
   "manifest_version": 3,
   "icons": {
     "512": "icon.png"
